@@ -1,0 +1,43 @@
+.footer {
+  background: #57091F;
+  color: #ffffff;
+  font-size: 0.95rem;
+  line-height: 1.6;
+
+  h5, h6 {
+    color: #df888f;
+  }
+
+  .footer-links a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover,
+    &.active {
+      color: #df888f;
+    }
+  }
+
+  hr {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  a {
+    color: #df888f;
+  }
+
+  /* 📱 Responsive layout */
+  @media (max-width: 768px) {
+    text-align: center;
+
+    .footer-links li {
+      display: inline-block;
+      margin: 0 0.5rem;
+    }
+
+    h5, h6 {
+      margin-bottom: 0.5rem;
+    }
+  }
+}

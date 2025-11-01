@@ -1,0 +1,84 @@
+.navbar {
+background: linear-gradient(90deg, #ffffff 0%, #ffffff 100%);
+
+  font-weight: 500;
+  z-index: 1000;
+
+  .nav-link {
+    color: #57091F !important;
+    margin-left: 1rem;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: #df888f !important;
+    }
+
+    &.active {
+      color: #df888f !important;
+      font-weight: 600;
+    }
+  }
+
+  .navbar-toggler {
+    border: none;
+    &:focus {
+      box-shadow: none;
+    }
+  }
+}
+
+/* 🔧 Force consistent mobile layout */
+@media (max-width: 991px) {
+  .navbar .container {
+    flex-direction: row-reverse !important; /* burger left, logo right */
+  }
+
+  .navbar-brand {
+    margin-left: auto;
+  }
+
+  .navbar-toggler {
+    margin-right: auto;
+  }
+}
+
+/* 🔧 Mobile font and logo scaling */
+@media (max-width: 575px) {
+  .navbar-brand {
+    font-size: 1.1rem; /* shrink text */
+  }
+
+  .navbar-brand img {
+    height: 36px; /* shrink logo */
+    margin-right: 0.6rem;
+  }
+}
+
+/* Extra small screens (old phones) */
+@media (max-width: 400px) {
+  .navbar-brand {
+    font-size: 0.9rem;
+  }
+
+  .navbar-brand img {
+    height: 34px;
+  }
+}
+
+.navbar-dark .navbar-toggler-icon {
+  background-image: none;
+  position: relative;
+}
+
+.navbar-dark .navbar-toggler-icon::before,
+.navbar-dark .navbar-toggler-icon::after,
+.navbar-dark .navbar-toggler-icon div {
+  content: '';
+  display: block;
+  width: 22px;
+  height: 2px;
+  background-color: #57091F;
+  margin: 5px auto;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}

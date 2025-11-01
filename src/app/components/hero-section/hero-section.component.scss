@@ -1,0 +1,17 @@
+.hero {
+  height: 80vh;
+  background: url("../../../assets/images/hero-bank.jpg") center/cover no-repeat;
+  background-color: #57091F;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+}
+
+.bank-name {
+  color: #57091F; /* Gold – premium contrast */
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Optional: If background is too light, use blue instead */
+.hero.light .bank-name {
+  color: #57091F;
+}

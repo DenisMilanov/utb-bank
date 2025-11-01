@@ -1,0 +1,59 @@
+.service-card {
+  transition: all 0.3s ease;
+  border-radius: 1rem;
+  background: #ffffff;
+
+  .card-body {
+    padding: 2rem 1.5rem;
+  }
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+  }
+
+  h5 {
+    color: #57091F;
+  }
+
+  p {
+    color: #555;
+    font-size: 0.95rem;
+  }
+
+  .icon-wrapper {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, #834b5b 0%, #57091F 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+
+    img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 50%;
+      transition: transform 0.3s ease;
+    }
+  }
+
+  &:hover .icon-wrapper img {
+    transform: scale(1.08);
+  }
+}
+
+/* 📱 Mobile */
+@media (max-width: 768px) {
+  .icon-wrapper {
+    width: 100px;
+    height: 100px;
+
+    img {
+      width: 65px;
+      height: 65px;
+    }
+  }
+}

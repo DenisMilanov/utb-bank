@@ -1,1 +1,8 @@
-/* You can add global styles to this file, and also import other style files */
+/* Fix for fixed-top navbar overlap */
+body {
+  padding-top: 60px; /* Adjust if your navbar is taller or shorter */
+}
+
+.text-primary {
+  color: #57091F !important;
+}

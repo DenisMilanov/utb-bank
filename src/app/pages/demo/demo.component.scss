@@ -1,0 +1,232 @@
+/* -------------------------------------------------------
+   MAIN LAYOUT
+------------------------------------------------------- */
+.demo-container {
+  display: flex;
+  gap: 25px;
+  padding: 20px;
+
+  @media (max-width: 992px) {
+    flex-direction: column;
+  }
+}
+
+/* LEFT / RIGHT COLUMNS */
+.left-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.right-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* -------------------------------------------------------
+   UNIVERSAL CARD STYLE
+------------------------------------------------------- */
+.card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 18px 20px;
+  border: 1px solid #e8e8e8;
+}
+
+.text-primary {
+  color: #57091F !important;
+}
+
+/* -------------------------------------------------------
+   WELCOME CARD
+------------------------------------------------------- */
+.welcome-card {
+  background: #fff;
+  border-left: 4px solid #57091F;
+}
+
+/* -------------------------------------------------------
+   BALANCES
+------------------------------------------------------- */
+.balances-card .balance-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  .currency {
+    font-weight: 600;
+  }
+
+  .amount {
+    font-weight: 700;
+    color: #333;
+  }
+}
+
+/* -------------------------------------------------------
+   QUICK ACTIONS
+------------------------------------------------------- */
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+
+  @media (max-width: 576px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.action-btn {
+  background: #f9f7f8;
+  border: 1px solid #ddd;
+  padding: 15px 10px;
+  border-radius: 12px;
+  text-align: center;
+  transition: all .2s ease;
+  cursor: pointer;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+
+  .icon {
+    font-size: 1.6rem;
+  }
+
+  &:hover {
+    background: #57091F;
+    color: white;
+  }
+}
+
+/* -------------------------------------------------------
+   CARDS
+------------------------------------------------------- */
+.card-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+/* -------------------------------------------------------
+   DEPOSITS
+------------------------------------------------------- */
+.deposit-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-top: 1px solid #f0f0f0;
+
+  &:first-child {
+    border-top: none;
+  }
+}
+
+/* -------------------------------------------------------
+   GOALS
+------------------------------------------------------- */
+.goal-item {
+  margin-bottom: 15px;
+
+  .progress-wrapper {
+    background: #eee;
+    height: 7px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 6px 0;
+  }
+
+  .progress-bar {
+    height: 100%;
+    background: #57091F;
+    transition: width 0.3s ease;
+  }
+}
+
+/* -------------------------------------------------------
+   TRANSACTIONS
+------------------------------------------------------- */
+.transactions-card .transaction-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid #f0f0f0;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  .text-success {
+    color: #0b8b2f !important;
+  }
+
+  .text-danger {
+    color: #cc0000 !important;
+  }
+}
+
+/* -------------------------------------------------------
+   MODALS
+------------------------------------------------------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.52);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 9999;
+}
+
+.modal-card {
+  background: white;
+  padding: 25px;
+  width: 100%;
+  max-width: 420px;
+  border-radius: 12px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.35);
+  border-top: 4px solid #57091F;
+}
+
+.modal-card input,
+.modal-card select {
+  border-radius: 8px !important;
+}
+
+/* BUTTON COLORS */
+.btn-primary {
+  background: #57091F;
+  border: none;
+
+  &:hover {
+    background: #3f0716;
+  }
+}
+
+.btn-outline-secondary {
+  border-radius: 8px;
+}
+
+.exchange-card {
+  .result-box {
+    background: #f8f2f4;
+    border-left: 4px solid #57091F;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+  }
+}

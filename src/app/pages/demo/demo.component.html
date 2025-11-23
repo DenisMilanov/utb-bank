@@ -1,0 +1,278 @@
+<section class="demo-container">
+
+    <!-- LEFT COLUMN -->
+    <div class="left-column">
+
+        <!-- Welcome -->
+        <div class="card welcome-card shadow-sm">
+            <h2 class="fw-bold text-primary mb-1">Добре дошли, {{ user.name }}</h2>
+            <p class="text-muted small mb-1">IBAN: {{ user.iban }}</p>
+            <p class="text-muted small">Клиент №: {{ user.client }}</p>
+        </div>
+
+        <!-- Balances -->
+        <div class="card balances-card shadow-sm">
+            <h5 class="fw-bold text-primary mb-3">Баланс по сметки</h5>
+
+            <div class="balance-row" *ngFor="let b of balances()">
+                <div class="currency">{{ b.currency }}</div>
+                <div class="amount">{{ b.amount | number:'1.2-2' }}</div>
+            </div>
+        </div>
+
+        <!-- Currency Exchange Calculator -->
+        <div class="card shadow-sm exchange-card">
+            <h5 class="fw-bold text-primary mb-3">Калкулатор за валутен обмен</h5>
+
+            <div class="row">
+                <div class="col-6">
+                    <label class="small">От</label>
+                    <select class="form-control mb-2" [(ngModel)]="calc.from" (change)="updateCalc()">
+                        <option>EUR</option>
+                        <option>BGN</option>
+                        <option>USD</option>
+                    </select>
+                </div>
+
+                <div class="col-6">
+                    <label class="small">Към</label>
+                    <select class="form-control mb-2" [(ngModel)]="calc.to" (change)="updateCalc()">
+                        <option>EUR</option>
+                        <option>BGN</option>
+                        <option>USD</option>
+                    </select>
+                </div>
+            </div>
+
+            <label class="small">Сума</label>
+            <input type="number" class="form-control mb-3" [(ngModel)]="calc.amount" (input)="updateCalc()">
+
+            <div class="result-box">
+                <strong>Резултат:</strong>
+                <span *ngIf="calc.result > 0" class="ms-2 text-success">
+                    {{ calc.result | number:'1.2-2' }} {{ calc.to }}
+                </span>
+            </div>
+        </div>
+
+        <!-- Quick actions -->
+        <div class="card quick-actions-card shadow-sm">
+            <h5 class="fw-bold text-primary mb-3">Бързи действия</h5>
+
+            <div class="actions-grid">
+                <button class="action-btn" *ngFor="let a of quickActions" (click)="openModal(a.action)">
+                    <span class="icon">{{ a.icon }}</span>
+                    <span>{{ a.label }}</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Cards -->
+        <div class="card cards-card shadow-sm">
+            <h5 class="fw-bold text-primary mb-3">Карти</h5>
+
+            <div class="card-item" *ngFor="let c of cards()">
+                <div class="card-info">
+                    <p class="fw-bold">{{ c.masked }}</p>
+                    <p class="small text-muted">{{ c.type }} карта</p>
+                </div>
+                <div class="card-limits">
+                    <p class="small">Лимит: {{ c.limit }} EUR</p>
+                    <p class="small text-muted">Остатък: {{ c.balance }} EUR</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Deposits -->
+        <div class="card deposits-card shadow-sm">
+            <h5 class="fw-bold text-primary mb-3">Депозити</h5>
+
+            <div class="deposit-item" *ngFor="let d of deposits()">
+                <div>
+                    <p class="fw-bold">{{ d.amount }} EUR</p>
+                    <p class="small text-muted">Създаден: {{ d.created }}</p>
+                </div>
+                <div class="small">
+                    <p>{{ d.months }} месеца</p>
+                    <p>Лихва: {{ d.interest }}%</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Savings goals -->
+        <div class="card goals-card shadow-sm">
+            <h5 class="fw-bold text-primary mb-3">Цели</h5>
+
+            <div class="goal-item" *ngFor="let g of goals()">
+                <div class="fw-bold">{{ g.title }}</div>
+                <div class="progress-wrapper">
+                    <div class="progress-bar" [style.width.%]="(g.current / g.target) * 100"></div>
+                </div>
+                <div class="small text-muted">{{ g.current }} / {{ g.target }} EUR</div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT COLUMN -->
+    <div class="right-column">
+        <div class="card transactions-card shadow-sm">
+            <h5 class="fw-bold text-primary mb-3">Последни операции</h5>
+
+            <div class="transaction-item" *ngFor="let t of transactions()">
+                <div>
+                    <p class="fw-bold mb-0">{{ t.title }}</p>
+                    <p class="small text-muted">{{ t.date }}</p>
+                </div>
+
+                <div [ngClass]="{'text-success': t.amount > 0, 'text-danger': t.amount < 0}" class="fw-bold">
+                    {{ t.amount > 0 ? '+' : '' }}{{ t.amount }} EUR
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- ======================================================= -->
+<!-- =======================  MODALS  ======================= -->
+<!-- ======================================================= -->
+
+<!-- TRANSFER -->
+<div class="modal-backdrop" *ngIf="activeModal() === 'transfer'">
+    <div class="modal-card">
+        <h4 class="fw-bold mb-3">Нов превод</h4>
+
+        <label>Получател</label>
+        <input class="form-control mb-2" [(ngModel)]="transfer.to">
+
+        <label>IBAN</label>
+        <input class="form-control mb-2" [(ngModel)]="transfer.iban">
+
+        <label>Сума (EUR)</label>
+        <input type="number" class="form-control mb-3" [(ngModel)]="transfer.amount">
+
+        <button class="btn btn-primary w-100 mb-2" (click)="confirmTransfer()">Изпрати</button>
+        <button class="btn btn-outline-secondary w-100" (click)="closeModal()">Отказ</button>
+    </div>
+</div>
+
+<!-- LOAN -->
+<div class="modal-backdrop" *ngIf="activeModal() === 'loan'">
+    <div class="modal-card">
+        <h4 class="fw-bold mb-3">Кандидатстване за кредит</h4>
+
+        <label>Сума (EUR)</label>
+        <input type="number" class="form-control mb-2" [(ngModel)]="loan.amount">
+
+        <label>Срок (месеци)</label>
+        <input type="number" class="form-control mb-3" [(ngModel)]="loan.months">
+
+        <button class="btn btn-primary w-100 mb-2" (click)="confirmLoan()">Кандидатствай</button>
+        <button class="btn btn-outline-secondary w-100" (click)="closeModal()">Отказ</button>
+    </div>
+</div>
+
+<!-- EXCHANGE -->
+<div class="modal-backdrop" *ngIf="activeModal() === 'exchange'">
+    <div class="modal-card">
+        <h4 class="fw-bold mb-3">Обмяна на валута</h4>
+
+        <label>От</label>
+        <select class="form-control mb-2" [(ngModel)]="exchange.from">
+            <option>EUR</option>
+            <option>BGN</option>
+            <option>USD</option>
+        </select>
+
+        <label>Към</label>
+        <select class="form-control mb-2" [(ngModel)]="exchange.to">
+            <option>EUR</option>
+            <option>BGN</option>
+            <option>USD</option>
+        </select>
+
+        <label>Сума</label>
+        <input type="number" class="form-control mb-3" [(ngModel)]="exchange.amount">
+
+        <button class="btn btn-primary w-100 mb-2" (click)="confirmExchange()">Обмени</button>
+        <button class="btn btn-outline-secondary w-100" (click)="closeModal()">Отказ</button>
+    </div>
+</div>
+
+<!-- NEW DEPOSIT -->
+<div class="modal-backdrop" *ngIf="activeModal() === 'deposit'">
+    <div class="modal-card">
+        <h4 class="fw-bold mb-3">Нов депозит</h4>
+
+        <label>Сума (EUR)</label>
+        <input type="number" class="form-control mb-2" [(ngModel)]="newDeposit.amount">
+
+        <label>Срок (месеци)</label>
+        <input type="number" class="form-control mb-3" [(ngModel)]="newDeposit.months">
+
+        <button class="btn btn-primary w-100 mb-2" (click)="confirmDeposit()">Създай</button>
+        <button class="btn btn-outline-secondary w-100" (click)="closeModal()">Отказ</button>
+    </div>
+</div>
+
+<!-- NEW GOAL -->
+<div class="modal-backdrop" *ngIf="activeModal() === 'goal'">
+    <div class="modal-card">
+        <h4 class="fw-bold mb-3">Нова цел</h4>
+
+        <label>Име на цел</label>
+        <input type="text" class="form-control mb-2" [(ngModel)]="newGoal.title">
+
+        <label>Целева сума (EUR)</label>
+        <input type="number" class="form-control mb-3" [(ngModel)]="newGoal.amount">
+
+        <button class="btn btn-primary w-100 mb-2" (click)="confirmGoal()">Добави</button>
+        <button class="btn btn-outline-secondary w-100" (click)="closeModal()">Отказ</button>
+    </div>
+</div>
+
+<!-- ADD TO GOAL -->
+<div class="modal-backdrop" *ngIf="activeModal() === 'goal-add'">
+    <div class="modal-card">
+        <h4 class="fw-bold mb-3">Добавяне към цел</h4>
+
+        <label>Избери цел</label>
+        <select class="form-control mb-2" [(ngModel)]="goalAdd.title">
+            <option *ngFor="let g of goals()" [value]="g.title">
+                {{ g.title }} ({{ g.current }} / {{ g.target }} EUR)
+            </option>
+        </select>
+
+        <label>Сума (EUR)</label>
+        <input type="number" class="form-control mb-3" [(ngModel)]="goalAdd.amount">
+
+        <button class="btn btn-primary w-100 mb-2" (click)="confirmGoalAdd()">Добави</button>
+        <button class="btn btn-outline-secondary w-100" (click)="closeModal()">Отказ</button>
+    </div>
+</div>
+
+<!-- BILL PAYMENT -->
+<div class="modal-backdrop" *ngIf="activeModal() === 'bill'">
+    <div class="modal-card">
+        <h4 class="fw-bold mb-3">Плащане на сметка</h4>
+
+        <label>Услуга</label>
+        <select class="form-control mb-2" [(ngModel)]="bill.service">
+            <option value="A1">A1</option>
+            <option value="Vivacom">Vivacom</option>
+            <option value="Ел. Енергия">Ел. Енергия</option>
+            <option value="ВиК">ВиК</option>
+            <option value="Топлофикация">Топлофикация</option>
+        </select>
+
+        <label>Сума (EUR)</label>
+        <input type="number" class="form-control mb-3" [(ngModel)]="bill.amount">
+
+        <button class="btn btn-primary w-100 mb-2" (click)="confirmBill()">Плати</button>
+        <button class="btn btn-outline-secondary w-100" (click)="closeModal()">Отказ</button>
+    </div>
+</div>

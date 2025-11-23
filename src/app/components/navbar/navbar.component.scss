@@ -82,3 +82,44 @@ background: linear-gradient(90deg, #ffffff 0%, #ffffff 100%);
   border-radius: 2px;
   transition: all 0.3s ease;
 }
+
+/* DEMO BUTTON */
+.demo-btn {
+  background: #57091F;
+  color: #fff !important;
+  padding: 8px 14px;
+  margin-left: 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.15s ease;
+  display: inline-block;
+  text-align: center;
+}
+
+.demo-btn:hover {
+  background: #3d0614;
+  transform: translateY(-1px);
+}
+
+.demo-btn:active {
+  transform: translateY(0px);
+}
+
+/* Mobile full-width alignment */
+@media (max-width: 991px) {
+  .demo-btn {
+    margin: 10px 0;
+    padding: 10px 16px;
+    width: fit-content;
+  }
+}
+.demo-btn {
+  text-decoration: none !important;
+}
+
+.demo-btn:hover,
+.demo-btn:focus,
+.demo-btn:active,
+.demo-btn:visited {
+  text-decoration: none !important;
+}

@@ -1,6 +1,6 @@
 <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
   <div class="container d-flex align-items-center justify-content-between flex-row-reverse flex-lg-row">
-    
+
     <!-- Brand (always right on mobile, left on desktop) -->
     <a class="navbar-brand d-flex align-items-center" routerLink="/" (click)="closeMenu()">
       <img src="assets/utb-logo.svg" height="40" class="me-2" alt="Лого">
@@ -8,27 +8,35 @@
     </a>
 
     <!-- Toggler (always left) -->
-<button
-  class="navbar-toggler"
-  type="button"
-  (click)="toggleMenu()"
-  aria-controls="navbarNav"
-  [attr.aria-expanded]="isMenuOpen"
-  aria-label="Toggle navigation">
-  <span class="navbar-toggler-icon">
-    <div></div>
-  </span>
-</button>
+    <button class="navbar-toggler" type="button" (click)="toggleMenu()" aria-controls="navbarNav"
+      [attr.aria-expanded]="isMenuOpen" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon">
+        <div></div>
+      </span>
+    </button>
 
 
     <!-- Menu -->
     <div class="collapse navbar-collapse justify-content-end" [class.show]="isMenuOpen" id="navbarNav">
       <ul class="navbar-nav ms-auto">
-        <li class="nav-item"><a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Начало</a></li>
-        <li class="nav-item"><a class="nav-link" routerLink="/za-nas" routerLinkActive="active" (click)="closeMenu()">За нас</a></li>
-        <li class="nav-item"><a class="nav-link" routerLink="/uslugi" routerLinkActive="active" (click)="closeMenu()">Услуги</a></li>
-        <li class="nav-item"><a class="nav-link" routerLink="/ekip" routerLinkActive="active" (click)="closeMenu()">Екип</a></li>
-        <li class="nav-item"><a class="nav-link" routerLink="/kontakti" routerLinkActive="active" (click)="closeMenu()">Контакти</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/" routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Начало</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/za-nas" routerLinkActive="active" (click)="closeMenu()">За
+            нас</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/uslugi" routerLinkActive="active"
+            (click)="closeMenu()">Услуги</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/ekip" routerLinkActive="active"
+            (click)="closeMenu()">Управителен съвет</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/snimki" routerLinkActive="active"
+            (click)="closeMenu()">Снимки</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/kontakti" routerLinkActive="active"
+            (click)="closeMenu()">Контакти</a></li>
+        <li class="nav-item">
+          <a class="demo-btn" routerLink="/demo" (click)="closeMenu()">
+            ДЕМО
+          </a>
+        </li>
+
       </ul>
     </div>
 

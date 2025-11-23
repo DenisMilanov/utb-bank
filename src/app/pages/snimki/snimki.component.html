@@ -1,0 +1,17 @@
+<section class="container my-5">
+  <h1 class="fw-bold text-center mb-4 text-primary">Снимки</h1>
+
+  <div class="gallery-grid">
+    <div class="photo-card" *ngFor="let img of images" (click)="open(img)">
+      <img [src]="img" alt="Учебна банка снимка">
+    </div>
+  </div>
+</section>
+
+<!-- FULLSCREEN MODAL VIEWER -->
+<div class="modal-backdrop" *ngIf="selected()">
+  <div class="modal-image-wrapper">
+    <img [src]="selected()" class="fullscreen-img">
+    <button class="close-btn" (click)="close()">×</button>
+  </div>
+</div>

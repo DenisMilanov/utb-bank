@@ -4,7 +4,8 @@
   font-size: 0.95rem;
   line-height: 1.6;
 
-  h5, h6 {
+  h5,
+  h6 {
     color: #df888f;
   }
 
@@ -27,6 +28,11 @@
     color: #df888f;
   }
 
+  .contacts a {
+    color: #ffffff !important;
+    text-decoration: none;
+  }
+
   /* 📱 Responsive layout */
   @media (max-width: 768px) {
     text-align: center;
@@ -36,7 +42,8 @@
       margin: 0 0.5rem;
     }
 
-    h5, h6 {
+    h5,
+    h6 {
       margin-bottom: 0.5rem;
     }
   }

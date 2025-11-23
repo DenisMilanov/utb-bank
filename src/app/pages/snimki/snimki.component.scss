@@ -1,0 +1,101 @@
+.gallery-grid {
+    display: grid;
+    gap: 15px;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    @media (max-width: 992px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: 576px) {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
+
+.photo-card {
+    overflow: hidden;
+    border-radius: 15px;
+    cursor: pointer;
+    height: 280px;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .3s ease;
+    }
+
+    &:hover img {
+        transform: scale(1.05);
+    }
+}
+
+/* MODAL FULLSCREEN VIEWER */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 20px; /* prevents edges touching on small phones */
+}
+
+.modal-image-wrapper {
+  position: relative;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;  /* ensures content never overflows */
+}
+
+.fullscreen-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+
+  object-fit: contain; /* PERFECT scaling */
+  border-radius: 12px;
+
+  box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+
+/* Modern close button */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+
+  width: 46px;
+  height: 46px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: white;
+  border: 2px solid #57091F;
+  border-radius: 50%;
+  color: #57091F;
+
+  font-size: 1.6rem;
+  cursor: pointer;
+
+  box-shadow: 0px 4px 20px rgba(0,0,0,0.25);
+
+  transition: 0.2s ease;
+}
+
+.close-btn:hover {
+  background: #57091F;
+  color: white;
+  transform: scale(1.12);
+}
